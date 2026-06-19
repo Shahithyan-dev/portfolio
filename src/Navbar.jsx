@@ -10,6 +10,7 @@ function Navbar() {
       <div
         className="hamburger"
         onClick={() => setMenuOpen(!menuOpen)}
+
       >
         <span></span>
         <span></span>
@@ -18,11 +19,11 @@ function Navbar() {
       </div>
 
       <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#hero"  onClick={closeMenu}>Home</a></li>
+        <li><a href="#about"  onClick={closeMenu}>About</a></li>
+        <li><a href="#skills"  onClick={closeMenu}>Skills</a></li>
+        <li><a href="#projects"  onClick={closeMenu}>Projects</a></li>
+        <li><a href="#contact"  onClick={closeMenu}>Contact</a></li>
       </ul>
     </nav>
   );
