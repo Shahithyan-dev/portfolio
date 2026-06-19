@@ -3,6 +3,9 @@ import { useState } from "react";
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
   return (
     <nav className="navbar">
       <div className="logo">Shahithyan.dev</div>
