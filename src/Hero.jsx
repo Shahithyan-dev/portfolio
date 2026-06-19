@@ -8,12 +8,12 @@ function Hero() {
           🚀 Full Stack Developer
         </span>
 
-        <h1>
+        <h1 className="hero-content">
           Building Modern Web Applications
           with React, Node.js & MySQL
         </h1>
 
-        <p>
+        <p className="hero-cont">
           Hi, I'm <strong>Shahithyan V</strong>, an aspiring Full Stack
           Developer and Electronics & Communication Engineering student.
           I specialize in creating responsive websites, e-commerce platforms,
@@ -23,9 +23,9 @@ function Hero() {
 
         <div className="hero-buttons">
           <button>View Projects</button>
-          <button className="outline-btn">
-            Download Resume
-          </button>
+          <a href="/resume.pdf" download>
+          <button>Download Resume</button>
+            </a>
         </div>
 
         <div className="hero-highlights">

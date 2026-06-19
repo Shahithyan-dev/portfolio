@@ -9,6 +9,15 @@ import Footer from "./Footer";
 function App() {
   return (
     <>
+      <div className="background-animation"></div>
+      <div className="particles">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
       <Navbar />
       <Hero />
       <About />
@@ -17,6 +26,7 @@ function App() {
       <Contact />
       <Footer />
     </>
+    
   );
 }
 
