@@ -66,7 +66,11 @@ function Contact() {
             <a href="https://github.com/Shahithyan-dev" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
               <FaGithub />
             </a>
+            <a href="https://www.linkedin.com/in/shahithyan-v-80809027b" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
+              
+            
             <FaLinkedin />
+            </a>
           </div>
 
         </motion.div>
