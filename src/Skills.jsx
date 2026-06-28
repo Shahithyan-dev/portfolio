@@ -5,11 +5,11 @@ import {
   FaReact,
   FaNodeJs,
   FaJava,
-  FaGitAlt,
   FaGithub
 } from "react-icons/fa";
 
-import { SiMysql, SiExpress } from "react-icons/si";
+import { SiMysql, SiExpress, SiMongodb } from "react-icons/si";
+import { motion } from "framer-motion";
 
 function Skills() {
 
@@ -21,8 +21,8 @@ function Skills() {
     { name: "Node.js", icon: <FaNodeJs /> },
     { name: "Express.js", icon: <SiExpress /> },
     { name: "MySQL", icon: <SiMysql /> },
+    { name: "MongoDB", icon: <SiMongodb /> },
     { name: "Java", icon: <FaJava /> },
-    { name: "Git", icon: <FaGitAlt /> },
     { name: "GitHub", icon: <FaGithub /> }
   ];
 
@@ -34,13 +34,20 @@ function Skills() {
       <div className="skills-grid">
 
         {skills.map((skill, index) => (
-          <div className="skill-card" key={index}>
+          <motion.div 
+            className="skill-card" 
+            key={index}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: index * 0.05 }}
+            viewport={{ once: true }}
+          >
             <div className="skill-icon">
               {skill.icon}
             </div>
 
             <h3>{skill.name}</h3>
-          </div>
+          </motion.div>
         ))}
 
       </div>

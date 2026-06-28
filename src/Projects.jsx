@@ -1,39 +1,57 @@
 import hosImg from "./assets/hos.jpeg";
 import ecomImg from "./assets/ecom.png";
+import { motion } from "framer-motion";
+
 function Projects() {
 
   const projects = [
 
     {
       title: "Hospital Management System",
-      image: hosImg,
+      image: "hospital.png",
       desc: "Hospital website with patient management and Google Sheets integration.",
-       link: "https://nrsljspecialityhospitals.com/"
+      link: "https://nrsljspecialityhospitals.com/"
     },
 
     {
-      title: "Credit Sure Capital",
-      image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600",
-      desc: "Finance company website with online payment integration."
+      title: "Hotel Room Booking",
+      image: "hotel.png",
+      desc: "A comprehensive hotel room booking platform.",
+      link: "https://hotelroombooking-83ai.vercel.app/"
     },
 
     {
       title: "ShopSphere E-Commerce",
-      image:ecomImg,
-      desc: "Full stack e-commerce platform using React, Node.js and MySQL."
+      image: "e-comm.png",
+      desc: "Full stack e-commerce platform using React, Node.js and MySQL.",
+      link: "https://shop-sphere-lemon.vercel.app/"
     },
 
     {
-      title: "RFID Door Lock System",
-      image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600",
-      desc: "RFID-based smart access control system."
+      title: "Onivewoods",
+      image: "woods.png",
+      desc: "Onivewoods web application.",
+      link: "https://onivewoods.vercel.app/"
     },
 
     {
-      title: "Vehicle Number Plate Detection",
-      image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600",
-      desc: "ESP32-CAM based number plate detection using OCR."
-    }
+      title: "Credit Sure Capital",
+      image: "credit.png",
+      desc: "Finance company website with online payment integration.",
+      link:"https://creditsurecapital.com/ "
+    },
+
+    // {
+    //   title: "RFID Door Lock System",
+    //   image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600",
+    //   desc: "RFID-based smart access control system."
+    // },
+
+    // {
+    //   title: "Vehicle Number Plate Detection",
+    //   image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600",
+    //   desc: "ESP32-CAM based number plate detection using OCR."
+    // }
 
   ];
 
@@ -46,7 +64,14 @@ function Projects() {
 
         {projects.map((project, index) => (
 
-          <div className="project-card" key={index}>
+          <motion.div 
+            className="project-card" 
+            key={index}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            viewport={{ once: true }}
+          >
 
             <img
               src={project.image}
@@ -58,18 +83,18 @@ function Projects() {
               <h3>{project.title}</h3>
               <p>{project.desc}</p>
 
-              <a href={project.link}target="_blank"rel="noopener noreferrer">
-              
-              
-              <button className="project-btn" onClick={() => window.open(project.link, "_blank")}>
-                    View Project
-               </button>
-</a>
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noopener noreferrer">
+                  <button className="project-btn">
+                        View Project
+                  </button>
+                </a>
+              )}
 
 
             </div>
 
-          </div>
+          </motion.div>
 
         ))}
 

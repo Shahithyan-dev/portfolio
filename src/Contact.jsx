@@ -1,12 +1,41 @@
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { useState } from "react";
 
 function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: ""
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const { name, email, message } = formData;
+    
+    // Format the WhatsApp message
+    const whatsappMessage = `Hello Shahithyan, I am ${name} (${email}).%0A%0A${message}`;
+    const whatsappUrl = `https://wa.me/916374235151?text=${whatsappMessage}`;
+    
+    // Open WhatsApp in a new tab
+    window.open(whatsappUrl, "_blank");
+  };
   return (
     <section id="contact" className="contact">
 
       <div className="contact-container">
 
-        <div className="contact-left">
+        <motion.div 
+          className="contact-left"
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+        >
 
           <h2>Let's Work Together 🚀</h2>
 
@@ -34,29 +63,49 @@ function Contact() {
           </div>
 
           <div className="social-icons">
-            <FaGithub />
+            <a href="https://github.com/Shahithyan-dev" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
+              <FaGithub />
+            </a>
             <FaLinkedin />
           </div>
 
-        </div>
+        </motion.div>
 
-        <div className="contact-right">
+        <motion.div 
+          className="contact-right"
+          initial={{ opacity: 0, x: 50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          viewport={{ once: true }}
+        >
 
-          <form>
+          <form onSubmit={handleSubmit}>
 
             <input
               type="text"
+              name="name"
               placeholder="Your Name"
+              value={formData.name}
+              onChange={handleChange}
+              required
             />
 
             <input
               type="email"
+              name="email"
               placeholder="Your Email"
+              value={formData.email}
+              onChange={handleChange}
+              required
             />
 
             <textarea
               rows="5"
+              name="message"
               placeholder="Your Message"
+              value={formData.message}
+              onChange={handleChange}
+              required
             ></textarea>
 
             <button type="submit">
@@ -65,7 +114,7 @@ function Contact() {
 
           </form>
 
-        </div>
+        </motion.div>
 
       </div>
 
