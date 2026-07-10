@@ -7,6 +7,13 @@ function Projects() {
   const projects = [
 
     {
+      title: "M.A.M. School of Engineering",
+      image: "mam.png",
+      desc: "College website built with React and Next.js.",
+      link: "https://mam-college.vercel.app/"
+    },
+
+    {
       title: "Hospital Management System",
       image: "hospital.png",
       desc: "Hospital website with patient management and Google Sheets integration.",
